@@ -5,7 +5,7 @@ A compact numeric Codex weekly-quota indicator for the DeepSeek Harness Web comp
 It replaces the progress bar with a short readout such as:
 
 ```text
-87% · 8/25 18:53
+87% · 2天3小时
 ```
 
 The full remaining-quota and reset-time description remains available through the tooltip and accessibility label.

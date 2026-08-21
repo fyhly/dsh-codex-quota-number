@@ -29,15 +29,10 @@ function formatPercent(value) {
 
 function formatReset(resetAt) {
   if (typeof resetAt !== 'number') return null
-  const date = new Date(resetAt * 1000)
-  if (!Number.isFinite(date.getTime())) return null
-  return new Intl.DateTimeFormat(undefined, {
-    month: 'numeric',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).format(date)
+  const remainingHours = Math.ceil((resetAt * 1000 - Date.now()) / 3600000)
+  if (!Number.isFinite(remainingHours)) return null
+  const hours = Math.max(0, remainingHours)
+  return `${Math.floor(hours / 24)}天${hours % 24}小时`
 }
 
 function colorFor(percent) {
